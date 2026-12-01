@@ -54,13 +54,13 @@
     "check:all": "lib-tools check"
   },
   "devDependencies": {
-    "@jakeboone02/lib-tools": "github:jakeboone02/lib-tools",
+    "@jakeboone02/lib-tools": "github:jakeboone02/lib-tools#1d83081c9558868a055a2a179bcbecf1c9ab8cc2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
-    "@types/web": "^0.0.367",
+    "@types/web": "^0.0.368",
     "@typescript/native-preview": "^7.0.0-dev.20260527.2",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "tsdown": "^0.23.7",
     "typedoc": "^0.28.20",
