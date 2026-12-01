@@ -1,18 +1,8 @@
 {
+  "extends": "@jakeboone02/lib-tools/tsconfig.base.json",
   "compilerOptions": {
-    "types": ["bun", "web"],
-    "isolatedModules": true,
-    "isolatedDeclarations": true,
-    "declaration": true,
-    "sourceMap": true,
-    "strict": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "esModuleInterop": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "lib": ["ES2021", "DOM"],
-    "target": "es2021"
+    "target": "es2021",
+    "lib": ["ES2021", "DOM"]
   },
-  "include": ["./*.ts", "./src"]
+  "include": ["./*.ts", "./*.mts", "./src"]
 }
