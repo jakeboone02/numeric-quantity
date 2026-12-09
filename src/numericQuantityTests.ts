@@ -560,6 +560,12 @@ export const numericQuantityTests: Record<
     ['I%', 0.01, { percentage: 'decimal', romanNumerals }],
     ['I%', 0.01, { percentage: 'decimal', romanNumerals, round: 0 }],
     ['$L%', 0.5, { allowCurrency, percentage: 'decimal', romanNumerals }],
+    // White space around the % symbol
+    ['50% ', 0.5, { percentage: 'decimal' }],
+    [' 50% ', 0.5, { percentage: 'decimal' }],
+    ['50% ', 50, { percentage: 'number' }],
+    ['50% ', 0.5, { percentage: 'decimal', allowTrailingInvalid }],
+    ['L% ', 0.5, { percentage: 'decimal', romanNumerals }],
     // Without % symbol - should work normally
     ['50', 50, { percentage: 'decimal' }],
   ],
@@ -642,6 +648,8 @@ export const numericQuantityTests: Record<
     // With spaces
     ['$ 100', 100, { allowCurrency }],
     ['100 €', 100, { allowCurrency }],
+    [' -$100', -100, { allowCurrency }],
+    [' +$100 ', 100, { allowCurrency }],
   ],
   'Currency/percentage affix ordering': [
     ['100€%', 1, { allowCurrency, percentage: 'decimal' }],
@@ -653,6 +661,8 @@ export const numericQuantityTests: Record<
     ['€ 100 %', 1, { allowCurrency, percentage: 'decimal' }],
     ['100€%', 100, { allowCurrency, percentage: 'number' }],
     ['-100€%', -1, { allowCurrency, percentage: 'decimal' }],
+    ['$50% ', 0.5, { allowCurrency, percentage: 'decimal' }],
+    [' -100€% ', -1, { allowCurrency, percentage: 'decimal' }],
     // Currency affixes re-stripped on later passes
     ['$-$100', -100, { allowCurrency }],
     ['100€%€', 1, { allowCurrency, percentage: 'decimal' }],
