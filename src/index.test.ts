@@ -221,6 +221,20 @@ describe('verbose output', () => {
     expect(result.trailingInvalid).toBe('abc');
   });
 
+  test('strips % leading trailing invalid chars', () => {
+    const result = numericQuantity('50%% abc', {
+      verbose: true,
+      percentage: 'decimal',
+      allowTrailingInvalid: true,
+    });
+    expect(result).toEqual({
+      value: 0.5,
+      input: '50%% abc',
+      percentageSuffix: true,
+      trailingInvalid: '% abc',
+    });
+  });
+
   test('rounded mixed number keeps raw parts in metadata', () => {
     const result = numericQuantity('-3 4/7%', {
       verbose: true,
