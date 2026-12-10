@@ -146,6 +146,7 @@ numericQuantity('50%', { percentage: true }); // 0.5
 numericQuantity('50%', { percentage: 'decimal' }); // 0.5
 numericQuantity('50%', { percentage: 'number' }); // 50
 numericQuantity('1/2%', { percentage: true }); // 0.005
+numericQuantity('50% off', { percentage: true, allowTrailingInvalid: true }); // 0.5
 ```
 
 `round` applies to the value as written, _before_ the division by 100, so the requested number of decimal places is not silently reduced:

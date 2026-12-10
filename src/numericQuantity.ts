@@ -363,7 +363,12 @@ function numericQuantity(
   // original (normalized-digit) input so nothing is dropped and no internal placeholder
   // ("_" for a stripped ".") leaks into the metadata.
   const consumedLength = regexResult[0].length - (regexResult[7]?.length ?? 0);
-  const rawTrailing = quantityAsString.slice(consumedLength).trim();
+  let rawTrailing = quantityAsString.slice(consumedLength).trim();
+  // `%` leading the trailing chars is still a percentage (`'50% abc'` -> 0.5, not 50)
+  if (opts.percentage && !percentageSuffix && rawTrailing.startsWith('%')) {
+    percentageSuffix = true;
+    rawTrailing = rawTrailing.slice(1).trim();
+  }
   if (rawTrailing) {
     trailingInvalid = rawTrailing;
     if (!opts.allowTrailingInvalid) {
