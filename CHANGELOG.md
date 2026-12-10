@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v3.3.10] - 2026-12-10
+
+### Fixed
+
+- [#64] Input is now trimmed before currency and percentage affixes are stripped, so surrounding white space no longer breaks them (e.g. `'50% '` with `percentage: true` → `0.5`, previously `NaN`; `' -$100'` with `allowCurrency: true` → `-100`, previously `NaN`; `'50% '` with `percentage: true, allowTrailingInvalid: true` → `0.5`, previously `50`).
+- [#65] With `percentage` and `allowTrailingInvalid` both set, a `%` directly after the number is now treated as the percentage suffix even when followed by other characters (e.g. `'50% abc'` → `0.5`, previously `50`). At most one `%` is stripped, so `'50%% abc'` → `0.5` with `trailingInvalid: '% abc'`.
+
 ## [v3.3.9] - 2026-11-26
 
 ### Fixed
@@ -305,10 +312,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#56]: https://github.com/jakeboone02/numeric-quantity/pull/56
 [#57]: https://github.com/jakeboone02/numeric-quantity/pull/57
 [#58]: https://github.com/jakeboone02/numeric-quantity/pull/58
+[#64]: https://github.com/jakeboone02/numeric-quantity/pull/64
+[#65]: https://github.com/jakeboone02/numeric-quantity/pull/65
 
 <!-- Release comparison links -->
 
-[unreleased]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.9...HEAD
+[unreleased]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.10...HEAD
+[v3.3.10]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.9...v3.3.10
 [v3.3.9]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.8...v3.3.9
 [v3.3.8]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.7...v3.3.8
 [v3.3.7]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.6...v3.3.7
