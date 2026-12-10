@@ -261,7 +261,8 @@ function numericQuantity(
   }
 
   let finalResult = NaN;
-  let workingString = originalInput;
+  // Trim first so the affix regexes below see the real ends of the input (e.g. `'50% '`)
+  let workingString = originalInput.trim();
 
   // Strip currency/percentage affixes until none match, so the two are order-independent.
   // At most one `%` is stripped per parse, so `'50%%'` remains invalid.
