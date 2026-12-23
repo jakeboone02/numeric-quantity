@@ -251,6 +251,22 @@ describe('verbose output', () => {
     });
   });
 
+  test.each([
+    ['9007199254740993 1/2', 9007199254740994n, { whole: 9007199254740992, numerator: 1 }],
+    ['-9007199254740993 1/2', -9007199254740994n, { whole: 9007199254740992, numerator: 1 }],
+    ['18014398509481986/2', 9007199254740993n, { numerator: 18014398509481984 }],
+    ['1800 1/2', 1800.5, { whole: 1800, numerator: 1 }],
+  ])('keeps fraction parts with bigIntOnOverflow (%s)', (input, value, parts) => {
+    const result = numericQuantity(input, { verbose: true, bigIntOnOverflow: true });
+    expect(result).toEqual({
+      value,
+      input,
+      ...(input.startsWith('-') ? { sign: '-' } : {}),
+      ...parts,
+      denominator: 2,
+    });
+  });
+
   test('includes trailingInvalid even when allowTrailingInvalid is false', () => {
     const result = numericQuantity('100abc', {
       verbose: true,
