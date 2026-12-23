@@ -1,5 +1,5 @@
 {
-  "version": "3.3.10",
+  "version": "3.3.11",
   "license": "MIT",
   "name": "numeric-quantity",
   "author": "Jake Boone <jakeboone02@gmail.com>",
@@ -55,14 +55,14 @@
   },
   "devDependencies": {
     "@jakeboone02/lib-tools": "github:jakeboone02/lib-tools#v2",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "@types/web": "^0.0.369",
     "@typescript/native-preview": "^7.0.0-dev.20260527.2",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "tsdown": "^0.23.10",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsdown": "^0.23.11",
     "typedoc": "^0.28.20",
     "typescript": "^6"
   },

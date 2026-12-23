@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v3.3.11] - 2026-12-22
+
+### Fixed
+
+- [#67] With `verbose` and `bigIntOnOverflow` both set, fraction and mixed-number inputs that return a `bigint` now include the `numerator`, `denominator`, and (for mixed numbers) `whole` fields, which were previously omitted (e.g. `'9007199254740993 1/2'`).
+
 ## [v3.3.10] - 2026-12-10
 
 ### Fixed
@@ -314,10 +320,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#58]: https://github.com/jakeboone02/numeric-quantity/pull/58
 [#64]: https://github.com/jakeboone02/numeric-quantity/pull/64
 [#65]: https://github.com/jakeboone02/numeric-quantity/pull/65
+[#67]: https://github.com/jakeboone02/numeric-quantity/pull/67
 
 <!-- Release comparison links -->
 
-[unreleased]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.10...HEAD
+[unreleased]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.11...HEAD
+[v3.3.11]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.10...v3.3.11
 [v3.3.10]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.9...v3.3.10
 [v3.3.9]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.8...v3.3.9
 [v3.3.8]: https://github.com/jakeboone02/numeric-quantity/compare/v3.3.7...v3.3.8
