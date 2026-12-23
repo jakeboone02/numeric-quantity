@@ -381,6 +381,15 @@ function numericQuantity(
   const numberGroup1 = rawGroup1.replaceAll(',', '').replaceAll('_', '');
   const numberGroup2 = rawGroup2?.replaceAll(',', '').replaceAll('_', '');
 
+  // Record the fraction parts here, since the `bigint` path below returns early
+  if (numberGroup2?.includes('/')) {
+    const [beforeSlash, afterSlash] = numberGroup2.split('/').map(v => v.trim());
+    // Nothing before the "/" means a pure fraction ("1/2"): group 1 is the numerator
+    if (beforeSlash) parsedWhole = parseInt(numberGroup1);
+    parsedNumerator = parseInt(beforeSlash || numberGroup1);
+    parsedDenominator = parseInt(afterSlash);
+  }
+
   // Exact overflow evaluation must precede the empty-whole shortcut below, otherwise
   // leading-decimal scientific values (e.g. ".1e17") skip the `bigint` path entirely.
   if (opts.bigIntOnOverflow) {
@@ -442,8 +451,6 @@ function numericQuantity(
     const denominatorString = numberGroup2.replace('/', '').trim();
     const numerator = parseInt(numberGroup1);
     const denominator = parseInt(denominatorString);
-    parsedNumerator = numerator;
-    parsedDenominator = denominator;
     finalResult = numerator / denominator;
     if (roundTo !== false && denominator !== 0) {
       exact = roundRational(numberGroup1, denominatorString, 0, roundTo, divExp);
@@ -455,9 +462,6 @@ function numericQuantity(
     const [numeratorString, denominatorString] = numberGroup2.split('/').map(v => v.trim());
     const numerator = parseInt(numeratorString);
     const denominator = parseInt(denominatorString);
-    parsedWhole = finalResult;
-    parsedNumerator = numerator;
-    parsedDenominator = denominator;
     // Evaluate whole + fraction as one rational, not the fraction alone then add
     const improper = improperNumerator(numberGroup1, numeratorString, denominatorString);
     if (roundTo !== false && denominator !== 0) {
